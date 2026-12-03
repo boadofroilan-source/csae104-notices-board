@@ -9,8 +9,6 @@
 </head>
 
 <body>
-  <button id="themeToggle" class="theme-toggle" type="button">Dark Mode</button>
-
   <section id="splash" class="screen splash-screen">
     <img src="ris.png" alt="Rosario Integrated School logo" class="splash-image">
     <h1 class="splash-logo">Campus Notices Board</h1>
@@ -77,8 +75,15 @@
 
   <div id="home" class="hidden">
     <header>
-      <h1><img src="ris.png" alt="Rosario Integrated School">Rosario Integrated School</h1>
+      <h1>
+        <img src="ris.png" alt="Rosario Integrated School">
+        <span class="school-copy">
+          <span>Rosario Integrated School</span>
+          <small>Tahanan ng karunungan</small>
+        </span>
+      </h1>
       <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" type="button">Dark Mode</button>
         <div id="guestButtons">
           <button type="button" id="homeLogin">Login</button>
           <button type="button" id="homeRegister" class="outline-button">Register</button>
@@ -88,6 +93,10 @@
           <button type="button" id="logout" class="logout-button">Logout</button>
         </div>
       </div>
+    </header>
+
+    <aside class="sidebar">
+      <p class="sidebar-heading">Campus board</p>
       <nav aria-label="Main">
         <ul>
           <li><a href="#notices">Notices</a></li>
@@ -95,9 +104,56 @@
           <li><a href="#submit">Post a notice</a></li>
         </ul>
       </nav>
-    </header>
+    </aside>
 
     <main>
+      <section id="notices">
+        <h2>Notices</h2>
+        <div class="notices">
+          <article class="notice">
+            <h3>Library hours extended</h3>
+            <p class="meta">
+              <time datetime="2026-10-12">12 October 2026</time> · <span class="tag">Academic</span>
+            </p>
+            <p>The library stays open until 9 PM during midterm week.</p>
+          </article>
+
+          <article class="notice">
+            <h3>Pax Silica Rally</h3>
+            <p class="meta">
+              <time datetime="2026-11-16">16 November 2026</time> · <span class="tag">Activist</span>
+            </p>
+            <p>There will be a rally in rejecting the Pax Silica tomorrow at 12PM onwards.</p>
+          </article>
+
+          <article class="notice">
+            <h3>Free Circumcision Drive</h3>
+            <p class="meta">
+              <time datetime="2026-11-23">23 November 2026</time> · <span class="tag">Health</span>
+            </p>
+            <p>Join us for a free circumcision drive this Friday at the student health center.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="deadlines">
+        <h2>Categories and upcoming deadlines</h2>
+        <ul class="category-list">
+          <li>Academic</li>
+          <li>Activist</li>
+          <li>Health</li>
+        </ul>
+        <table>
+          <caption>Deadlines this month</caption>
+          <thead>
+            <tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Enrolment ends</td><td>20 January</td></tr>
+            <tr><td>Programming contest registration</td><td>25 January</td></tr>
+          </tbody>
+        </table>
+      </section>
 
       <section id="submit">
         <h2>Post a notice</h2>
@@ -128,55 +184,6 @@
           </p>
           <button type="submit">Post notice</button>
         </form>
-      </section>
-
-      <section id="deadlines">
-        <h2>Categories and upcoming deadlines</h2>
-        <ul>
-          <li>Academic</li>
-          <li>Activist</li>
-          <li>Health</li>
-        </ul>
-        <table>
-          <caption>Deadlines this month</caption>
-          <thead>
-            <tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Enrolment ends</td><td>20 January</td></tr>
-            <tr><td>Programming contest registration</td><td>25 January</td></tr>
-          </tbody>
-        </table>
-      </section>
-    </main>
-    <aside>
-      <section id="notices">
-        <h2>Notices</h2>
-        <div class="notices">
-          <article class="notice">
-            <h3>Library hours extended</h3>
-            <p class="meta">
-              <time datetime="2026-10-12">12 October 2026</time> · <span class="tag">Academic</span>
-            </p>
-            <p>The library stays open until 9 PM during midterm week.</p>
-          </article>
-
-          <article class="notice">
-            <h3>Pax Silica Rally</h3>
-            <p class="meta">
-              <time datetime="2026-11-16">16 November 2026</time> · <span class="tag">Activist</span>
-            </p>
-            <p>There will be a rally in rejecting the Pax Silica tomorrow at 12PM onwards.</p>
-          </article>
-
-          <article class="notice">
-            <h3>Free Circumcision Drive</h3>
-            <p class="meta">
-              <time datetime="2026-11-23">23 November 2026</time> · <span class="tag">Health</span>
-            </p>
-            <p>Join us for a free circumcision drive this Friday at the student health center.</p>
-          </article>
-        </div>
       </section>
     </aside>
     <footer>

@@ -1,198 +1,276 @@
 :root {
-  --brand: #040275;
-  --brand-soft: #e0ecf8;
-  --brand-soft-green: #079cff;
+  --brand: #303bbd;
+  --brand-strong: #171b68;
+  --brand-soft: #e8e9fb;
+  --accent: #c6283d;
   --surface: #ffffff;
-  --page: #f4f7fa;
-  --text: green;
-  --border: #d9e2ec;
-  --radius: 8px;
+  --page: #f1f3fc;
+  --text: #292b43;
+  --muted: #686a80;
+  --border: #dcddeb;
+  --radius: 12px;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  font-family: system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-  margin: 0;
-  background: var(--page);
-  /* A color set directly on a paragraph overrides this inherited color. */
-  color: var(--text);
-  min-height: 100vh;
   display: grid;
-  grid-template-areas:
-    "header header"
-    "nav nav"
-    "main aside"
-    "footer footer";
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr auto;
-  gap: 0 32px;
-  font-family: "Segoe UI", Arial, Geneva, Verdana, sans-serif;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 0 24px;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--page);
+  background-image:
+    radial-gradient(ellipse at 92% 8%, rgb(198 40 61 / 8%), transparent 28rem),
+    radial-gradient(ellipse at 6% 38%, rgb(48 59 189 / 9%), transparent 32rem),
+    radial-gradient(ellipse at 92% 76%, rgb(40 120 73 / 7%), transparent 28rem);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.55;
 }
+
 header {
-  grid-area: header;
-  background: linear-gradient(110deg, var(--brand), var(--brand-soft-green) 65%, rgb(255, 251, 0));
-  color: solid rgb(204, 0, 0);
-  padding: 16px 24px;
-  border-bottom: 4px solid rgb(175, 0, 0);
-}
-img { max-width: 100%; height: auto; }
-table { display: block; overflow-x: auto; } /* a wide table scrolls inside itself */
-header h1 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-header h1 img {
-  width: 90px;
-  height: 90px;
-  object-fit: contain;
-  flex: 0 0 auto;
-  border: 2px solid green;
-  border-radius: var(--radius);
-  background: white;
-}
-
-main {
-  grid-area: main;
-  max-width: 720px;
-  margin: 24px auto;
-  padding: 0 16px;
-}
-
-aside {
-  grid-area: aside;
-  max-width: 720px;
-  margin: 24px auto;
-  padding: 0 16px;
-}
-
-.notice {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.tag {
-  background: var(--brand-soft);
-  border-radius: 4px;
-  padding: 2px 8px;
-  font-size: 0.85rem;
-}
-
-footer {
-  grid-area: footer;
-  text-align: center;
-  padding: 16px;
-}
-nav ul { 
-    list-style: none; 
-    margin: 0; 
-    padding: 0; 
-}
-nav li {
-     display: inline-block; 
-     margin-right: 16px; 
-}
-nav a { 
-    color: green;
-    text-decoration: none; 
-}
-nav a:hover { 
-    text-decoration: underline; 
-    text-shadow: green;
-    text-decoration-color: green; 
-}
-
-table { 
-    border-collapse: collapse; 
-    width: 100%; 
-    background: var(--surface); 
-}
-th, td { 
-    border: 1px solid var(--border);
-     padding: 8px; 
-     text-align: left; 
-    }
-th { 
-    background: var(--brand-soft); 
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font: inherit;
-}
-input:focus, select:focus, textarea:focus { outline: 3px solid var(--brand); }
-
-button {
-  background: var(--brand);
-  color: white;
-  border: 0;
-  border-radius: var(--radius);
-  padding: 10px 20px;
-  font: inherit;
-  cursor: pointer;
-}
-button:hover { background: #163b69; }
-/* Direct paragraph color overrides the body's inherited color, not by specificity or source order. */
-.notice > p:not(.meta) { color: red; }
-header {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: 12px 24px;
+  padding: 16px clamp(20px, 4vw, 56px);
+  background: linear-gradient(115deg, var(--brand-strong), var(--brand));
+  color: #fff;
+  box-shadow: 0 4px 16px rgb(19 48 68 / 16%);
+}
+
+header h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+}
+
+header h1 img {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  border: 2px solid rgb(255 255 255 / 70%);
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
 }
 
 nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  list-style: none;
+  gap: 8px;
   margin: 0;
   padding: 0;
-}
-main {
-  max-width: 1100px;
-  margin: 24px auto;
-  padding: 0 16px;
+  list-style: none;
 }
 
-.notices {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: 1fr;      /* phone: one column */
+nav a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.notice { margin-bottom: 0; }      /* the grid gap now handles the spacing */
-@media (min-width: 600px) {
-  .notices { grid-template-columns: repeat(2, 1fr); }
+nav a:hover {
+  background: rgb(255 255 255 / 14%);
 }
 
-@media (min-width: 960px) {
-  .notices { grid-template-columns: repeat(3, 1fr); }
-  header { padding: 24px 32px; }
+main,
+aside {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 36px);
 }
-body { display: grid; gap: 16px; }
 
-@media (min-width: 960px) {
+main section,
+aside section {
+  margin-bottom: 24px;
+  padding: clamp(18px, 2.5vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 4px 18px rgb(20 40 56 / 5%);
+  scroll-margin-top: 20px;
+}
+
+h2 {
+  margin: 0 0 18px;
+  color: var(--brand-strong);
+  font-size: 1.35rem;
+}
+
+.notice {
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--page);
+}
+
+.notice:last-child {
+  margin-bottom: 0;
+}
+
+.notice h3 {
+  margin: 0 0 8px;
+}
+
+.notice p {
+  margin: 8px 0 0;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 0.82rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+caption {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: var(--brand-soft);
+}
+
+form p {
+  margin: 0 0 16px;
+}
+
+form label {
+  display: inline-block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+button:hover {
+  background: var(--brand-strong);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+footer {
+  grid-column: 1 / -1;
+  padding: 16px 24px;
+  background: var(--brand-strong);
+  color: #fff;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 850px) {
   body {
-    grid-template-columns: 1fr 300px;
-    grid-template-areas:
-      "header header"
-      "main   aside"
-      "footer footer";
+    grid-template-columns: minmax(0, 1fr);
   }
-  header { grid-area: header; }
-  main   { grid-area: main; }
-  aside  { grid-area: aside; }
-  footer { grid-area: footer; }
+
+  header,
+  footer {
+    grid-column: 1;
+  }
+
+  main,
+  aside {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  header h1 img {
+    width: 48px;
+    height: 48px;
+  }
+
+  nav ul {
+    gap: 4px;
+  }
+
+  nav a {
+    padding: 8px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
 }
