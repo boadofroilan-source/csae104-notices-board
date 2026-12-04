@@ -84,13 +84,20 @@
       </h1>
       <div class="header-actions">
         <button id="themeToggle" class="theme-toggle" type="button">Dark Mode</button>
-        <div id="guestButtons">
-          <button type="button" id="homeLogin">Login</button>
-          <button type="button" id="homeRegister" class="outline-button">Register</button>
-        </div>
-        <div id="userButtons" class="hidden">
-          <span id="userGreeting"></span>
-          <button type="button" id="logout" class="logout-button">Logout</button>
+        <div class="button-stack">
+          <div id="guestButtons">
+            <button type="button" id="homeLogin">Login</button>
+            <button type="button" id="homeRegister" class="outline-button">Register</button>
+          </div>
+          <div id="userButtons" class="hidden">
+            <span id="userGreeting"></span>
+            <button type="button" id="logout" class="logout-button">Logout</button>
+          </div>
+          <div class="color-buttons" role="group" aria-label="Change page color">
+            <button class="color-button" type="button" data-color="red">Red</button>
+            <button class="color-button" type="button" data-color="blue">Blue</button>
+            <button class="color-button" type="button" data-color="green">Green</button>
+          </div>
         </div>
       </div>
     </header>
@@ -190,6 +197,10 @@
       <p>College of Computer Science, DMMMSU-SLUC</p>
     </footer>
   </div>
+  <dialog id="colorWarningDialog" aria-labelledby="colorWarningMessage">
+    <p id="colorWarningMessage"></p>
+    <button id="confirmColorChange" type="button">OK</button>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>

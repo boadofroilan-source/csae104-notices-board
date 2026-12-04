@@ -226,6 +226,21 @@ header h1 img {
   gap: 8px;
 }
 
+.header-actions {
+  align-items: flex-start;
+}
+
+.header-actions .button-stack {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.header-actions .color-buttons {
+  display: flex;
+  gap: 5px;
+}
+
 .header-actions button {
   border-color: rgb(255 255 255 / 55%);
   background: transparent;
@@ -236,8 +251,51 @@ header h1 img {
   background: rgb(255 255 255 / 14%);
 }
 
+.header-actions .color-button[data-color="red"] {
+  background: #c6283d;
+}
+
+.header-actions .color-button[data-color="blue"] {
+  background: #2457c5;
+}
+
+.header-actions .color-button[data-color="green"] {
+  background: #287849;
+}
+
+.header-actions .color-button:hover {
+  filter: brightness(0.9);
+}
+
+.header-actions .color-button {
+  padding: 3px 7px;
+  font-size: 0.7rem;
+}
+
 .header-actions .outline-button {
   border-color: rgb(255 255 255 / 75%);
+}
+
+#colorWarningDialog {
+  width: min(90vw, 360px);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 14px 36px rgb(20 40 56 / 24%);
+}
+
+#colorWarningDialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+#colorWarningDialog p {
+  margin: 0 0 18px;
+}
+
+#colorWarningDialog button {
+  min-width: 90px;
 }
 
 .sidebar {

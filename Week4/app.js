@@ -155,6 +155,40 @@ document.getElementById("logout").addEventListener("click", () => {
     showHome();
 });
 
+// Change the page background color
+let selectedColor = null;
+let pendingColor = null;
+let resetToOriginal = false;
+const colorWarningDialog = document.getElementById("colorWarningDialog");
+const colorWarningMessage = document.getElementById("colorWarningMessage");
+
+document.querySelectorAll(".color-button").forEach((button) => {
+    button.addEventListener("click", () => {
+        const color = button.dataset.color;
+
+        resetToOriginal = selectedColor === color;
+        pendingColor = resetToOriginal ? null : color;
+        colorWarningMessage.textContent = resetToOriginal
+            ? "Warning: returning to the original color."
+            : `Warning: the color is changing to ${color}.`;
+        colorWarningDialog.showModal();
+    });
+});
+
+document.getElementById("confirmColorChange").addEventListener("click", () => {
+    colorWarningDialog.close();
+
+    if (resetToOriginal) {
+        document.body.style.backgroundColor = "";
+        document.body.style.backgroundImage = "";
+        selectedColor = null;
+    } else {
+        document.body.style.backgroundColor = pendingColor;
+        document.body.style.backgroundImage = "none";
+        selectedColor = pendingColor;
+    }
+});
+
 // Post a Notice
 const noticeForm = document.getElementById("noticeForm");
 
